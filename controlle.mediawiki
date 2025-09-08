@@ -1,0 +1,133 @@
+📌 Controller và View trong Laravel
+1. Controller là gì?
+
+Controller dùng để xử lý logic nghiệp vụ.
+
+Thay vì viết code trong routes/web.php, ta đưa vào Controller để dễ quản lý và tái sử dụng.
+
+Controller nằm trong thư mục:
+
+app/Http/Controllers/
+
+2. Tạo Controller
+
+Dùng Artisan CLI:
+
+php artisan make:controller UserController
+
+
+➡ Kết quả: Laravel tạo file
+
+app/Http/Controllers/UserController.php
+
+3. Ví dụ Controller
+
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class UserController extends Controller
+{
+    // Hiển thị danh sách user
+    public function index()
+    {
+        return "Danh sách Users ở đây!";
+    }
+
+    // Hiển thị chi tiết user theo ID
+    public function show($id)
+    {
+        return "Chi tiết User có ID = " . $id;
+    }
+
+    // Hiển thị form tạo user
+    public function create()
+    {
+        return view('user_create');
+    }
+
+    // Lưu user mới (giả lập)
+    public function store(Request $request)
+    {
+        return "User " . $request->name . " đã được tạo!";
+    }
+}
+
+4. Định nghĩa Route cho Controller
+
+📂 routes/web.php
+
+use App\Http\Controllers\UserController;
+
+// Hiển thị danh sách user
+Route::get('/users', [UserController::class, 'index']);
+
+// Hiển thị chi tiết user
+Route::get('/users/{id}', [UserController::class, 'show']);
+
+// Form thêm user
+Route::get('/users/create', [UserController::class, 'create']);
+
+// Lưu user mới (POST)
+Route::post('/users', [UserController::class, 'store']);
+
+5. View trong Laravel
+
+View chứa giao diện (HTML, CSS, Blade template).
+
+Nằm trong thư mục:
+
+resources/views/
+
+Ví dụ: Form thêm User
+
+📂 resources/views/user_create.blade.php
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thêm User</title>
+</head>
+<body>
+    <h1>Form thêm User</h1>
+    <form method="POST" action="/users">
+        @csrf
+        <label for="name">Tên User:</label>
+        <input type="text" name="name" required>
+        <button type="submit">Lưu</button>
+    </form>
+</body>
+</html>
+
+6. Kết quả chạy
+
+/users → hiển thị danh sách Users
+
+/users/10 → chi tiết User ID = 10
+
+/users/create → hiển thị form thêm User
+
+Submit form (POST /users) → hiển thị "User <tên> đã được tạo!"
+
+7. Ảnh chụp màn hình minh họa (gợi ý chèn vào Wiki)
+
+Trang danh sách Users
+
+![Danh sách Users](link-den-anh-users.png)
+
+
+Trang chi tiết User
+
+![Chi tiết User](link-den-anh-user-show.png)
+
+
+Form thêm User
+
+![Form thêm User](link-den-anh-user-create.png)
+
+
+Kết quả khi submit form
+
+![Kết quả tạo User](link-den-anh-user-store.png)
