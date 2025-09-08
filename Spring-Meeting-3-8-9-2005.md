@@ -1,4 +1,4 @@
-aravel Routing – GitHub Wiki
+
 1. Routing là gì?
 
 Routing là quá trình liên kết URL với logic xử lý trong ứng dụng.
