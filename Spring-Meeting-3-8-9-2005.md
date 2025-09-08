@@ -1,67 +1,46 @@
+aravel Routing – GitHub Wiki
 1. Routing là gì?
 
-Trong Laravel, routing (định tuyến) là cách framework quyết định URL nào sẽ gọi đến hàm/controller nào.
+Routing là quá trình liên kết URL với logic xử lý trong ứng dụng.
+Trong Laravel, tất cả các route được định nghĩa trong thư mục routes/.
 
-code 
-// routes/web.php
-use Illuminate\Support\Facades\Route;
+web.php: chứa các route cho giao diện web (có session, CSRF).
 
-Route::get('/', function () {
-    return "Trang chủ";
-});
-2 code
-File: routes/web.php
+api.php: chứa các route cho API (stateless, không session).
+
+2. Ví dụ cơ bản với routes/web.php
 <?php
 
-use Illuminate\Support\Facades\Route; // Import lớp Route
+use Illuminate\Support\Facades\Route; 
+use App\Http\Controllers\UserController;
 
-// -------------------------
 // 1. Route cơ bản
-// -------------------------
 Route::get('/', function () {
-    // Khi người dùng vào URL: http://localhost:8000/
-    // => Laravel sẽ chạy function này và trả về chuỗi "Hello World"
-    return "Hello World";
+    return "Hello World"; 
 });
 
-// -------------------------
-// 2. Route với tham số động
-// -------------------------
+// 2. Route có tham số động
 Route::get('/user/{id}', function ($id) {
-    // {id} là tham số trong URL, ví dụ: /user/5
-    // Biến $id sẽ nhận giá trị 5
     return "User có ID = " . $id;
 });
 
-// -------------------------
 // 3. Route với tham số tùy chọn
-// -------------------------
 Route::get('/hello/{name?}', function ($name = "Guest") {
-    // {name?} có dấu ? => nghĩa là tham số tùy chọn
-    // Nếu không truyền name, mặc định sẽ là "Guest"
     return "Xin chào " . $name;
 });
 
-// -------------------------
 // 4. Route trả về view
-// -------------------------
 Route::get('/profile', function () {
-    // Gọi file resources/views/profile.blade.php
-    // để hiển thị giao diện
-    return view('profile');
+    return view('profile'); 
 });
 
-// -------------------------
 // 5. Route gọi Controller
-// -------------------------
-use App\Http\Controllers\UserController;
-
 Route::get('/users', [UserController::class, 'index']);
-// Khi người dùng vào /users
-// => Laravel sẽ gọi hàm index() trong UserController
 
+3. View ví dụ
 
-File: resources/views/profile.blade.php
+📂 resources/views/profile.blade.php
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -73,8 +52,10 @@ File: resources/views/profile.blade.php
 </body>
 </html>
 
+4. Controller ví dụ
 
-File: app/Http/Controllers/UserController.php
+📂 app/Http/Controllers/UserController.php
+
 <?php
 
 namespace App\Http\Controllers;
@@ -83,11 +64,9 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    // Hàm index để xử lý route /users
+    // Hàm xử lý route /users
     public function index()
     {
-        // Trả về chuỗi
         return "Danh sách Users sẽ hiển thị ở đây!";
     }
 }
-
