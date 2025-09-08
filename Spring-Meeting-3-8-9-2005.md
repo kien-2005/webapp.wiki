@@ -61,7 +61,6 @@ Route::get('/users', [UserController::class, 'index']);
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
 class UserController extends Controller
 {
     // Hàm xử lý route /users
@@ -70,3 +69,6 @@ class UserController extends Controller
         return "Danh sách Users sẽ hiển thị ở đây!";
     }
 }
+hình ảnh
+<img width="435" height="556" alt="Ảnh chụp màn hình 2025-09-08 081625" src="https://github.com/user-attachments/assets/e0e8459f-efc0-47cb-8e6a-a0c9d8c939c1" />
+
