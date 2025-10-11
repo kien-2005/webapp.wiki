@@ -30,5 +30,7 @@ class AdminController extends Controller
         }
     }
 }
-<img width="1920" height="1200" alt="Ảnh chụp màn hình (267)" src="https://github.com/user-attachments/assets/de0943c4-364a-4ce4-a029-1022bcb3f2d6" />
+
+
+<img width="192" height="120" alt="Ảnh chụp màn hình (267)" src="https://github.com/user-attachments/assets/de0943c4-364a-4ce4-a029-1022bcb3f2d6" />
 
