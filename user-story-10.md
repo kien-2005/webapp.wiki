@@ -29,6 +29,6 @@ class AdminController extends Controller
     }
 }
 ##demo
+<img width="1920" height="1200" alt="Ảnh chụp màn hình (267)" src="https://github.com/user-attachments/assets/95e74ad1-f5b5-490c-a075-7efdfda00a60" />
 
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/45113edb-5234-45f1-a1a7-d4b48a5075ce" />
 
