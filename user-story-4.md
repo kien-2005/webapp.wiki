@@ -9,8 +9,7 @@ Làm quen với Eloquent ORM để thao tác dữ liệu.
 Tạo Model và Controller để hiển thị dữ liệu ra giao diện.
 
 Thực hành CRUD (Create – Read – Update – Delete) cơ bản.
-
-Nội dung chi tiết
+```env
 DB_CONNECTION=mysql
 DB_HOST=mysql-84c5b14-phamk0925-ccb4.b.aivencloud.com
 DB_PORT=12111
