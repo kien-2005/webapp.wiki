@@ -1,14 +1,18 @@
-Kết nối cơ sở dữ liệu và làm việc với Eloquent ORM trong Laravel
+Kết nối cơ sở dữ liệu và làm việc với Query Builder trong Laravel
+
 Mục tiêu học tập
+
 Hiểu cách Laravel kết nối với cơ sở dữ liệu.
 
-Biết cách tạo và chạy Migration.
 
-Làm quen với Eloquent ORM để thao tác dữ liệu.
+Biết cách tạo và chạy Migration để định nghĩa cấu trúc bảng.
 
-Tạo Model và Controller để hiển thị dữ liệu ra giao diện.
+Làm quen với Query Builder (DB::table) để thao tác dữ liệu một cách trực tiếp.
 
-Thực hành CRUD (Create – Read – Update – Delete) cơ bản.
+Sử dụng Controller để truy vấn dữ liệu và hiển thị ra giao diện.
+
+Thực hành CRUD (Create - Read - Update - Delete) cơ bản bằng Query Builder.
+
 ```env
 DB_CONNECTION=mysql
 DB_HOST=mysql-84c5b14-phamk0925-ccb4.b.aivencloud.com
